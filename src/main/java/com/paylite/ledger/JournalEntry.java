@@ -25,7 +25,7 @@ public class JournalEntry {
 	private String type;
 
 	@Column(name = "reference_id", nullable = false)
-	private UUID refernceId;
+	private UUID referenceId;
 
 	@Column(nullable = false)
 	private String description;
@@ -43,7 +43,7 @@ public class JournalEntry {
 	public JournalEntry(String type, UUID referenceId, String description, Instant now) {
 		this.id = UUID.randomUUID();
 		this.type = type;
-		this.refernceId = referenceId;
+		this.referenceId = referenceId;
 		this.description = description;
 		this.createdAt = now;
 	}
