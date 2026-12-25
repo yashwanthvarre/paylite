@@ -33,7 +33,7 @@ public class JournalEntry {
 	@Column(name = "created_at", nullable = false)
 	private Instant createdAt;
 
-	@OneToMany(mappedBy = "journalEntry", cascade = CascadeType.PERSIST)
+	@OneToMany(mappedBy = "journalEntry", cascade = { CascadeType.PERSIST, CascadeType.MERGE })
 	private List<LedgerEntry> lines = new ArrayList<>();
 
 	protected JournalEntry() {
