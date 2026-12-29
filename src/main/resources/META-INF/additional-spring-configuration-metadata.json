@@ -1,0 +1,5 @@
+{"properties": [{
+  "name": "paylite.fees.basis-points",
+  "type": "java.lang.String",
+  "description": "A description for 'paylite.fees.basis-points'"
+}]}
