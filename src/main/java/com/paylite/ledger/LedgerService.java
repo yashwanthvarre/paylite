@@ -32,13 +32,13 @@ public class LedgerService {
 
 	@Transactional
 	public LedgerAccount merchantAccount(UUID merchantId, String currency) {
-		UUID merchanId;
 		return accounts.findByTypeAndMerchantIdAndCurrency(AccountType.MERCHANT_BALANCE, merchantId, currency)
 				.orElseGet(() -> accounts.save(
 						new LedgerAccount(AccountType.MERCHANT_BALANCE, merchantId, currency, Instant.now(clock))));
 
 	}
 
+	@Transactional
 	public JournalEntry post(String type, UUID referenceId, String description, List<LedgerLine> lines) {
 		JournalValidator.validate(lines);
 		JournalEntry journal = new JournalEntry(type, referenceId, description, Instant.now(clock));
